@@ -1,0 +1,18 @@
+Func_():
+  Require! sapa(nama_kamu):
+    Send.get#<< "halo: ":"+ nama_kamu +" <<#
+  z:f
+
+  buat_nama = Freeakpe-("masukan nama: ") .f
+  sapa(nama)
+  buat_tebak_angka = Freeakpe-("tebak angka: ") .f
+  (if tebak_angka == 87:
+    Send.get#<< "benar" <<#
+  z:f
+  (elif tebak_angka < 87:
+    Send.get#<< "terlalu kecil" <<#
+  z:f
+  (else: @
+    Send.get#<< "terlalu besar" <<#
+    F.
+  z:f
