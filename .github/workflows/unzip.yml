@@ -1,0 +1,36 @@
+name: Unzip dan Buat APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['CJL.zip']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: |
+          unzip -o CJL.zip -d /tmp/isi
+          rm -rf /tmp/isi/CJL/.github
+          cp -r /tmp/isi/CJL/. .
+      - name: Simpan ke repository
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Unzip CJL"
+          git push
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CJL-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
